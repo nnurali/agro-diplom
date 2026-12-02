@@ -34,6 +34,8 @@
 
 - [Activity: агротехникалық шара қосу (docs/analysis/activity-submit-agro-task.png)](docs/analysis/activity-submit-agro-task.png)
 - [Sequence: агротехникалық шара қосу (docs/analysis/sequence-submit-agro-task.png)](docs/analysis/sequence-submit-agro-task.png)
+- Сценарий: **«Агротехникалық шара қосу»** (міндетті өрістер мен `ЖЖЖЖ-АА-КК` күн форматын тексеру, валидация сәтті болса дерекқорға сақтау, қате болса түзету хабарламасын шығару).
+- Диаграмма файлдары: `activity-submit-agro-task.drawio` / `.png` және `sequence-submit-agro-task.drawio` / `.png`.
 
 ## Деректер ағындары диаграммалары (DFD)
 
@@ -47,30 +49,67 @@
 - SQL скрипті (MySQL / XAMPP `agro_system`): [`docs/database/schema.sql`](docs/database/schema.sql)
 - Сұраныстар нәтижесі: [`docs/database/query-results.png`](docs/database/query-results.png)
 
+
 ---
 
-## 14-апта: UI дизайн, навигация диаграммасы және экран макеттері (`agro_system`)
+## Интерфейс (14-апта)
 
-**Жоба тақырыбы:** Ауыл шаруашылығы саласын цифрландыруға арналған мобильді ақпараттық жүйе
+Интерфейс дипломдық жоба тақырыбына сай жобаланды: экрандар жоғарыдағы Т1–Т7 талаптарын орындайды, формадағы өрістер `schema.sql` бағандарына сәйкес, ал тізімдерде 13-аптадағы `INSERT` деректері көрсетілген. Экрандардың бастапқы коды: [`wireframes.html`](wireframes.html).
 
-### Түстер палитрасы
-- **Негізгі түс (`#2E7D32`):** Өсімдіктер, егістік алқаптары, негізгі әрекеттер
-- **Қосалқы акцент (`#0288D1`):** Суару, ылғалдылық, метеодеректер
-- **Ескерту және қате (`#E65100`, `#C62828`):** Ауа райы ескертулері, валидация және `alt` қате хабарламалары
+### Навигация диаграммасы
 
-### Навигация және экрандар
-- Навигация диаграммасы: [`docs/ui/navigation.drawio`](docs/ui/navigation.drawio) және [`docs/ui/navigation.png`](docs/ui/navigation.png)
-- UI есебі мен өзіндік тексеру: [`docs/ui/evaluation.md`](docs/ui/evaluation.md)
-- Экран макеттері (`docs/ui/screens/`):
-  1. [`01-login.png`](docs/ui/screens/01-login.png) — Кіру экраны (`T1`)
-  2. [`02-home.png`](docs/ui/screens/02-home.png) — Басты бет (`T2`, `T6`)
-  3. [`03-field-crops.png`](docs/ui/screens/03-field-crops.png) — Егілген дақылдар тізімі (`T3`)
-  4. [`04-add-agro-task.png`](docs/ui/screens/04-add-agro-task.png) — Агрошара қосу формасы және қате жағдайы (`T4`, `alt`)
-  5. [`05-agro-tasks.png`](docs/ui/screens/05-agro-tasks.png) — Агрошаралар тізімі (`T5`)
-  6. [`06-weather-alerts.png`](docs/ui/screens/06-weather-alerts.png) — Ауа райы ескертулері (`T6`)
+- Бастапқы файл: [`docs/ui/navigation.drawio`](docs/ui/navigation.drawio)
+- Сурет: [`docs/ui/navigation.png`](docs/ui/navigation.png)
 
+![Навигация диаграммасы](docs/ui/navigation.png)
 
+### Экран макеттері (`docs/ui/screens/`)
 
+1. [`01-login.png`](docs/ui/screens/01-login.png) — Кіру экраны
+2. [`02-home.png`](docs/ui/screens/02-home.png) — Басты бет
+3. [`03-field-crops.png`](docs/ui/screens/03-field-crops.png) — Егілген дақылдар тізімі
+4. [`04-add-agro-task.png`](docs/ui/screens/04-add-agro-task.png) — Агрошара қосу формасы және қате хабарламалары (Sequence, `alt`)
+5. [`05-agro-tasks.png`](docs/ui/screens/05-agro-tasks.png) — Агрошаралар тізімі
+6. [`06-weather-alerts.png`](docs/ui/screens/06-weather-alerts.png) — Ауа райы ескертулері
 
-- Сценарий: **«Агротехникалық шара қосу»** (міндетті өрістер мен `ЖЖЖЖ-АА-КК` күн форматын тексеру, валидация сәтті болса дерекқорға сақтау, қате болса түзету хабарламасын шығару).
-- Диаграмма файлдары: `activity-submit-agro-task.drawio` / `.png` және `sequence-submit-agro-task.drawio` / `.png`.
+### Сәйкестік кестесі
+
+| Экран | Талап | Кесте | Бағандар |
+|---|---|---|---|
+| 01 Кіру | Т1 | `Users` | `phone_number`, `role` |
+| 02 Басты бет | Т2 | `Users`, `Fields` | `full_name`, `role`, `field_name`, `area_hectares`, `soil_type` |
+| 03 Егілген дақылдар | Т3 | `Field_Crops`, `Fields`, `Crops` | `field_name`, `crop_name`, `variety`, `planting_date`, `yield_tons` |
+| 04 Агрошара қосу (форма) | Т4, Т5 (тексеру), Sequence | `Agro_Tasks` | `field_crop_id` (тізім), `task_type` (мәтін), `scheduled_date` (күн таңдағыш), `status` (тізім), `notes` (мәтін аймағы) |
+| 05 Агрошаралар тізімі | Т6 | `Agro_Tasks` | `task_type`, `scheduled_date`, `status` |
+| 06 Ауа райы ескертулері | Т7 | `Weather_Alerts`, `Fields` | `field_name`, `alert_type`, `temperature`, `humidity` |
+
+### Қате хабарламалары (Sequence `alt` тармағы)
+
+| Өріс / жағдай | Хабарлама |
+|---|---|
+| `task_type` бос | «Шара түрі өрісі бос болмауы керек. Мысалы: «Тыңайтқыш себу (Азот)» деп жазыңыз.» |
+| `scheduled_date` қате формат | «Күн дұрыс таңдалмаса, күн таңдағыштан ЖЖЖЖ-АА-КК форматындағы күнді көрсетіңіз (мысалы: 2026-06-20).» |
+| Сақтау сәтсіз (`alt` қате тармағы) | «Агротехникалық шара сақталмады. Міндетті өрістерді толтырып, күнді тексеріңіз және «Сақтау» батырмасын қайта басыңыз.» |
+
+### Түстер кестесі
+
+Интерфейсте 4 негізгі түс қолданылады (мәтін `#1F2937`, фон `#F4F6F3` / `#FFFFFF`):
+
+| Түс | Код | Қолданылуы |
+|---|---|---|
+| Жасыл | `#2E7D32` | Негізгі түс: тақырыптар, батырмалар, жиектер |
+| Көк | `#1565C0` | Суару, метеодеректер |
+| Қызғылт сары | `#E65100` | Ескерту |
+| Қызыл | `#C62828` | Валидация және `alt` қате хабарламалары |
+
+**`Agro_Tasks.status` мәндерінің түстері** (05-экрандағы тізімде осы түстер қолданылады):
+
+| `status` мәні | Түсі | Код |
+|---|---|---|
+| `Жоспарланған` | Қызғылт сары | `#E65100` |
+| `Орындалуда` | Көк | `#1565C0` |
+| `Орындалды` | Жасыл | `#2E7D32` |
+
+### Интерфейсті бағалау
+
+Курстаспен жүргізілген тексеру нәтижелері: [`docs/ui/evaluation.md`](docs/ui/evaluation.md)
