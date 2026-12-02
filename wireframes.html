@@ -12,10 +12,14 @@
     .badge { font-size: 11px; background: #e8f5e9; color: #2E7D32; padding: 2px 8px; border-radius: 8px; font-weight: bold; }
     .field { margin-bottom: 10px; }
     label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    .hint { font-size: 11px; color: #6b7280; margin-top: 3px; }
     input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #9ca3af; border-radius: 6px; font-size: 13px; }
     .btn { display: inline-block; background: #2E7D32; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; margin-right: 6px; margin-top: 6px; text-decoration: none; }
-    .error-box { background: #fdecea; border-left: 4px solid #C62828; color: #C62828; padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-top: 8px; }
-    .field-err { color: #C62828; font-size: 11px; margin-top: 3px; }
+    .btn-secondary { background: #e8f5e9; color: #2E7D32; border: 1px solid #2E7D32; }
+    .top-actions { margin-bottom: 8px; }
+    .error-box { display: none; background: #fdecea; border-left: 4px solid #C62828; color: #C62828; padding: 8px 10px; border-radius: 6px; font-size: 12px; margin-top: 8px; }
+    .field-err { display: none; color: #C62828; font-size: 11px; margin-top: 3px; }
+    .show { display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
     th, td { border: 1px solid #d1d5db; padding: 6px; text-align: left; }
     th { background: #f3f4f6; }
@@ -30,9 +34,13 @@
 
   <div class="phone">
     <div class="header"><span class="title">01. Кіру (Login)</span><span class="badge">Т1</span></div>
-    <div class="field"><label>Телефон нөмірі (phone_number) *</label><input type="text" value="+77015551122" /></div>
-    <div class="field"><label>Рөлі (role) *</label>
-      <select><option>farmer</option><option>agronomist</option><option>admin</option></select>
+    <div class="field"><label>Телефон нөмірі *</label><input type="text" value="+77015551122" /></div>
+    <div class="field"><label>Рөлі *</label>
+      <select>
+        <option>farmer</option>
+        <option>agronomist</option>
+        <option>admin</option>
+      </select>
     </div>
     <button class="btn">Кіру</button>
     <div class="footer-nav"><span>АгроЖүйе v1.0</span><a href="#">Басты бетке өту →</a></div>
@@ -42,13 +50,14 @@
     <div class="header"><span class="title">02. Басты бет (Home)</span><span class="badge">Т2</span></div>
     <p style="font-size:13px;">Сәлем, <b>Ерлан Сүлейменов</b> (farmer)</p>
     <table>
-      <tr><th>Алқап (field_name)</th><th>Аумағы</th><th>Топырақ</th></tr>
+      <tr><th>Алқап</th><th>Аумағы</th><th>Топырақ</th></tr>
       <tr><td>Солтүстік-1 алқабы</td><td>150.50 га</td><td>Қара топырақ</td></tr>
       <tr><td>Өзен жағасы алқабы</td><td>85.00 га</td><td>Саздақ топырақ</td></tr>
     </table>
-    <a class="btn" href="#">Дақылдар тізімі</a>
-    <a class="btn" href="#">Агрошаралар</a>
-    <a class="btn" href="#">Ауа райы</a>
+    <a class="btn" href="#">+ Агрошара қосу</a>
+    <a class="btn btn-secondary" href="#">Агрошаралар</a>
+    <a class="btn btn-secondary" href="#">Дақылдар тізімі</a>
+    <a class="btn btn-secondary" href="#">Ауа райы</a>
     <div class="footer-nav"><a href="#">← Артқа (Кіру)</a><a href="#">Басты бет</a></div>
   </div>
 
@@ -66,32 +75,57 @@
 
   <div class="phone">
     <div class="header"><span class="title">04. Агрошара қосу</span><span class="badge">Т4, Т5 | alt</span></div>
-    <div class="field"><label>Егілген дақыл / алқап (field_crop_id) *</label>
-      <select><option>1 — Солтүстік-1 алқабы (Бидай)</option><option>2 — Өзен жағасы алқабы (Жүгері)</option></select>
+    <div class="field">
+      <label>Алқап және егілген дақыл *</label>
+      <select>
+        <option>Солтүстік-1 алқабы — Бидай</option>
+        <option>Өзен жағасы алқабы — Жүгері</option>
+        <option>Оңтүстік дала — Күнбағыс</option>
+        <option>Шығыс беткей — Бидай</option>
+      </select>
     </div>
-    <div class="field"><label>Шара түрі (task_type) *</label>
-      <input type="text" value="" placeholder="Мысалы: Тыңайтқыш себу (Азот)" />
-      <div class="field-err">Шара түрі өрісі бос болмауы керек. Мысалы: «Тыңайтқыш себу (Азот)» деп жазыңыз.</div>
+    <div class="field">
+      <label>Шара түрі *</label>
+      <select>
+        <option value="">Шара түрін таңдаңыз</option>
+        <option>Тыңайтқыш себу (Азот)</option>
+        <option>Суару</option>
+        <option>Арамшөптерге қарсы бүрку</option>
+        <option>Топырақты қопсыту</option>
+        <option>Егін жинау</option>
+      </select>
+      <div class="field-err">Шара түрін тізімнен таңдаңыз.</div>
     </div>
-    <div class="field"><label>Жоспарланған күн (scheduled_date) *</label>
+    <div class="field">
+      <label>Жоспарланған күн *</label>
       <input type="date" value="2026-06-20" />
-      <div class="field-err">Күн дұрыс таңдалмаса, күн таңдағыштан ЖЖЖЖ-АА-КК форматындағы күнді көрсетіңіз (мысалы: 2026-06-20).</div>
+      <div class="hint">Күн таңдағыш арқылы таңдаңыз (мысалы: 20.06.2026).</div>
+      <div class="field-err">Күн таңдағыштан дұрыс күнді таңдаңыз.</div>
     </div>
-    <div class="field"><label>Мәртебесі (status) *</label>
-      <select><option>Жоспарланған</option><option>Орындалуда</option><option>Орындалды</option></select>
+    <div class="field">
+      <label>Мәртебесі *</label>
+      <select>
+        <option>Жоспарланған</option>
+        <option>Орындалуда</option>
+        <option>Орындалды</option>
+      </select>
     </div>
-    <div class="field"><label>Ескертпе (notes)</label>
-      <textarea rows="2" placeholder="Қосымша мәлімет"></textarea>
+    <div class="field">
+      <label>Ескертпе</label>
+      <textarea rows="2" placeholder="Қосымша мәлімет (міндетті емес)"></textarea>
     </div>
     <button class="btn">Сақтау</button>
     <div class="error-box">
-      <b>Қате (alt):</b> Агротехникалық шара сақталмады. Міндетті өрістерді толтырып, күнді тексеріңіз және «Сақтау» батырмасын қайта басыңыз.
+      <b>Қате:</b> Агротехникалық шара сақталмады. Міндетті өрістерді толтырып, күнді тексеріңіз және «Сақтау» батырмасын қайта басыңыз.
     </div>
     <div class="footer-nav"><a href="#">← Артқа</a><a href="#">Басты бетке</a></div>
   </div>
 
   <div class="phone">
     <div class="header"><span class="title">05. Агрошаралар тізімі</span><span class="badge">Т6</span></div>
+    <div class="top-actions">
+      <a class="btn" href="#">+ Жаңа шара қосу</a>
+    </div>
     <table>
       <tr><th>Шара түрі</th><th>Күні</th><th>Мәртебе</th></tr>
       <tr><td>Тыңайтқыш себу (Азот)</td><td>2026-05-20</td><td class="st-done">Орындалды</td></tr>
@@ -99,7 +133,6 @@
       <tr><td>Тамшылатып суару</td><td>2026-06-15</td><td class="st-prog">Орындалуда</td></tr>
       <tr><td>Топырақты қопсыту</td><td>2026-05-25</td><td class="st-plan">Жоспарланған</td></tr>
     </table>
-    <a class="btn" href="#">+ Жаңа шара қосу</a>
     <div class="footer-nav"><a href="#">← Артқа</a><a href="#">Басты бетке</a></div>
   </div>
 
